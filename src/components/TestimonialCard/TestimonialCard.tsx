@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion'
-import { BadgeCheck, Star } from 'lucide-react'
+import { Check, Star } from 'lucide-react'
 import type { Testimonial } from '../../data/testimonials'
 import { fadeUp } from '../../lib/animations'
 
@@ -31,7 +31,9 @@ function TestimonialCard({ testimonial }: TestimonialCardProps) {
       <div className="mt-4 flex items-center gap-2">
         <h3 className="text-xl font-bold leading-none text-black">{testimonial.name}</h3>
         {testimonial.verified && (
-          <BadgeCheck size={20} className="fill-[#01ab31] text-white" aria-label="Verified customer" />
+          <span className="grid h-[22px] w-[22px] place-items-center rounded-full bg-[#01ab31]" aria-label="Verified customer">
+            <Check size={14} className="text-white" strokeWidth={3} aria-hidden="true" />
+          </span>
         )}
       </div>
 

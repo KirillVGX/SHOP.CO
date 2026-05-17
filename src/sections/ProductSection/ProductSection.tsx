@@ -21,9 +21,9 @@ function ProductSection({ title, products, withDivider = false }: ProductSection
   return (
     <section className="bg-white">
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-0">
-        {withDivider && <div className="border-t border-black/10" />}
+        {withDivider && <div className="mt-14 border-t border-black/10 sm:mt-16" />}
 
-        <div className={withDivider ? 'pt-16 sm:pt-[72px]' : 'pt-16 sm:pt-[72px]'}>
+        <div className={withDivider ? 'pt-10 sm:pt-12' : 'pt-16 sm:pt-[72px]'}>
           <motion.h2
             variants={fadeUp}
             initial="hidden"
@@ -39,7 +39,7 @@ function ProductSection({ title, products, withDivider = false }: ProductSection
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.2 }}
-            className="mt-8 grid grid-cols-2 gap-x-4 gap-y-9 sm:mt-14 md:grid-cols-4 md:gap-5"
+            className="mt-8 grid grid-cols-1 gap-6 sm:mt-14 sm:grid-cols-2 md:grid-cols-4 md:gap-5"
           >
             {products.map((product) => (
               <ProductCard key={product.id} product={product} />

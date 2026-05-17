@@ -1,5 +1,18 @@
 import { motion, useAnimationControls, useInView, useReducedMotion } from 'framer-motion'
-import { ArrowLeft, ArrowRight, BadgeCheck, Globe2, Sparkles, Truck } from 'lucide-react'
+import {
+  ArrowLeft,
+  ArrowRight,
+  BadgeCheck,
+  Crown,
+  Dumbbell,
+  Gem,
+  Globe2,
+  Shirt,
+  Sparkles,
+  Trophy,
+  Truck,
+  Zap,
+} from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import ProductCard from '../../components/ProductCard/ProductCard'
@@ -20,6 +33,21 @@ const features = [
   { title: 'Authentic Products', description: 'Trusted sourcing from verified brand and retail partners.', icon: BadgeCheck },
   { title: 'Global Fashion Trends', description: 'Fresh seasonal edits inspired by fashion capitals worldwide.', icon: Globe2 },
 ]
+
+const brandVisuals = [
+  { icon: Crown, gradient: 'from-[#f8f6f2] via-white to-[#e9ddc9]', badge: 'luxury' },
+  { icon: Shirt, gradient: 'from-[#f7f7f7] via-white to-[#dddddd]', badge: 'minimal' },
+  { icon: Gem, gradient: 'from-[#f6f1ea] via-white to-[#d8c7aa]', badge: 'luxury' },
+  { icon: Sparkles, gradient: 'from-[#f8f8f8] via-white to-[#d4d4d4]', badge: 'tailored' },
+  { icon: Shirt, gradient: 'from-[#f5f5f5] via-white to-[#e1e1e1]', badge: 'essential' },
+  { icon: Trophy, gradient: 'from-[#f4f8f5] via-white to-[#cddfd3]', badge: 'sport' },
+  { icon: Zap, gradient: 'from-[#f3f6f8] via-white to-[#c9d7e2]', badge: 'sport' },
+  { icon: Dumbbell, gradient: 'from-[#f6f6f6] via-white to-[#d5d5d5]', badge: 'active' },
+]
+
+function getBrandVisual(index: number) {
+  return brandVisuals[index % brandVisuals.length]
+}
 
 function BrandsPage() {
   const sliderRef = useRef<HTMLDivElement>(null)
@@ -70,11 +98,27 @@ function BrandsPage() {
       <section id="featured-brands" className="mx-auto max-w-[1240px] px-4 py-16 sm:px-6 sm:py-20 lg:px-0">
         <SectionHeading title="Featured Brands" subtitle="Premium labels selected for quality, culture, and everyday wearability." />
         <motion.div variants={staggerContainer} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.15 }} className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {brands.map((brand) => (
-            <motion.article key={brand.slug} variants={fadeUp} whileHover={{ scale: 1.01, y: -2 }} transition={{ duration: 0.3, ease: 'easeOut' }} className="group overflow-hidden rounded-[24px] border border-black/10 bg-white p-6 transition duration-300 hover:border-black/20 hover:shadow-md hover:shadow-black/5">
-              <div className="relative mb-6 h-28 overflow-hidden rounded-[18px] bg-gradient-to-br from-[#f5f5f5] to-[#d8d8d8]">
-                <div className="absolute inset-0 grid place-items-center text-4xl font-black uppercase text-black transition duration-500 group-hover:scale-105">
-                  {brand.name}
+          {brands.map((brand, index) => {
+            const visual = getBrandVisual(index)
+            const Icon = visual.icon
+
+            return (
+            <motion.article key={brand.slug} variants={fadeUp} whileHover={{ scale: 1.02, y: -2 }} transition={{ duration: 0.3, ease: 'easeOut' }} className="group overflow-hidden rounded-[24px] border border-black/10 bg-white p-5 shadow-sm transition duration-300 hover:border-black/20 hover:shadow-lg hover:shadow-black/10">
+              <div className={`relative mb-6 min-h-36 overflow-hidden rounded-[22px] bg-gradient-to-br ${visual.gradient} p-5 transition duration-300 group-hover:brightness-[0.98]`}>
+                <div className="absolute -right-8 -top-8 h-28 w-28 rounded-full border border-black/10 bg-white/40" />
+                <div className="absolute -bottom-10 left-8 h-24 w-24 rounded-full border border-black/10 bg-white/30" />
+                <motion.div
+                  whileHover={{ rotate: -4, y: -3 }}
+                  transition={{ duration: 0.3, ease: 'easeOut' }}
+                  className="relative grid h-16 w-16 place-items-center rounded-2xl border border-black/10 bg-white/80 shadow-sm"
+                >
+                  <Icon size={34} strokeWidth={1.7} className="text-black" />
+                </motion.div>
+                <div className="relative mt-5 flex items-end justify-between gap-4">
+                  <p className="font-serif text-3xl font-bold leading-none text-black">{brand.name}</p>
+                  <span className="rounded-full bg-black/5 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-black/50">
+                    {visual.badge}
+                  </span>
                 </div>
               </div>
               <div className="flex items-start justify-between gap-4">
@@ -92,7 +136,8 @@ function BrandsPage() {
                 </Link>
               </div>
             </motion.article>
-          ))}
+            )
+          })}
         </motion.div>
       </section>
 
@@ -133,7 +178,7 @@ function BrandsPage() {
           </div>
           <motion.div ref={sliderRef} variants={staggerContainer} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.15 }} className="mt-10 flex snap-x gap-5 overflow-x-auto scroll-smooth pb-3 [&::-webkit-scrollbar]:hidden">
             {featuredBrandProducts.map((product) => (
-              <div key={product.id} className="w-[260px] shrink-0 snap-start">
+              <div key={product.id} className="w-[min(260px,calc(100vw-48px))] shrink-0 snap-start">
                 <ProductCard product={product} />
               </div>
             ))}

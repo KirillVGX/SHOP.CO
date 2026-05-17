@@ -23,7 +23,7 @@ function ProductRecommendations() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
-          className="mt-8 grid grid-cols-2 gap-x-4 gap-y-9 sm:mt-14 md:grid-cols-4 md:gap-5"
+          className="mt-8 grid grid-cols-1 gap-6 sm:mt-14 sm:grid-cols-2 md:grid-cols-4 md:gap-5"
         >
           {recommendations.map((product) => (
             <ProductCard key={product.id} product={product} />

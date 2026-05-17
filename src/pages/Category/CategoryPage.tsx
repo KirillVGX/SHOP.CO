@@ -157,7 +157,7 @@ function CategoryPageContent({ slug, query }: CategoryPageContentProps) {
               variants={staggerContainer}
               initial="hidden"
               animate="visible"
-              className="mt-7 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 md:gap-5"
+              className="mt-7 grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 md:gap-5"
             >
               {visibleProducts.map((product) => (
                 <ProductCard key={product.id} product={product} />

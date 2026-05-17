@@ -1,8 +1,10 @@
 import { motion, useMotionValueEvent, useScroll } from 'framer-motion'
-import { ChevronDown, Menu, Search, ShoppingCart, UserRound, X } from 'lucide-react'
-import { useState } from 'react'
+import { ChevronDown, Menu, Search, ShoppingCart, X } from 'lucide-react'
+import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../../contexts/useAuth'
+import { getStoredCartItems } from '../../data/cartItems'
+import { getCartItems } from '../../services/cartService'
 import TopBanner from './TopBanner'
 
 const navLinks = [
@@ -35,6 +37,20 @@ function Header() {
   const [searchValue, setSearchValue] = useState(() =>
     location.pathname === '/category/search' ? searchParams.get('q') ?? '' : '',
   )
+  const [cartCount, setCartCount] = useState(0)
+
+  useEffect(() => {
+    const loadCartCount = async () => {
+      try {
+        const items = user ? await getCartItems(user) : getStoredCartItems()
+        setCartCount(items.reduce((sum, item) => sum + item.quantity, 0))
+      } catch {
+        setCartCount(0)
+      }
+    }
+
+    void loadCartCount()
+  }, [user, location.pathname])
 
   useMotionValueEvent(scrollY, 'change', (latest) => {
     setIsScrolled(latest > 8)
@@ -85,7 +101,7 @@ function Header() {
 
         <Link
           to="/"
-          className="shrink-0 text-[25px] font-black uppercase leading-none tracking-normal sm:text-[32px]"
+          className="font-integral shrink-0 text-[25px] font-black uppercase leading-none tracking-normal sm:text-[32px]"
           aria-label="SHOP.CO home"
           onClick={() => setMobileMenuOpen(false)}
         >
@@ -181,18 +197,23 @@ function Header() {
           <Link
             to="/cart"
             aria-label="Cart"
-            className="grid h-10 w-10 place-items-center rounded-full transition hover:bg-black/5 focus:outline-none focus:ring-2 focus:ring-black/20"
+            className="relative grid h-10 w-10 place-items-center rounded-full opacity-90 transition duration-200 hover:scale-108 hover:bg-black/5 hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-black/20"
             onClick={() => setMobileMenuOpen(false)}
           >
             <ShoppingCart size={22} strokeWidth={2.2} />
+            {cartCount > 0 && (
+              <span className="absolute right-0 top-0 grid h-5 min-w-5 place-items-center rounded-full bg-black px-1 text-[10px] font-bold leading-none text-white">
+                {cartCount > 99 ? '99+' : cartCount}
+              </span>
+            )}
           </Link>
           <Link
             to={user ? '/account' : '/login'}
             aria-label="Account"
-            className="grid h-10 w-10 place-items-center rounded-full transition hover:bg-black/5 focus:outline-none focus:ring-2 focus:ring-black/20"
+            className="grid h-10 w-10 place-items-center rounded-full opacity-90 transition duration-200 hover:scale-106 hover:bg-black/5 hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-black/20"
             onClick={() => setMobileMenuOpen(false)}
           >
-            <UserRound size={22} strokeWidth={2.2} />
+            <img src="/profile.svg" alt="" className="h-6 w-6" aria-hidden="true" />
           </Link>
         </div>
       </motion.div>

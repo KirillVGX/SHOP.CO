@@ -55,14 +55,14 @@ function Testimonials() {
           </div>
         </motion.div>
 
-        <div className="relative mt-10 overflow-hidden">
+        <div className="relative mt-10 overflow-visible">
           <motion.div
             ref={scrollRef}
             variants={staggerContainer}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.2 }}
-            className="flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth px-[24px] pb-3 md:px-[calc((100%-780px)/2)] lg:px-[calc((100%-1220px)/2)] [&::-webkit-scrollbar]:hidden"
+            className="-mx-4 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth px-4 pb-3 sm:-mx-10 sm:px-10 md:-mx-[90px] md:px-[90px] lg:-mx-[210px] lg:px-[210px] [&::-webkit-scrollbar]:hidden"
           >
             {testimonials.map((testimonial) => (
               <TestimonialCard key={testimonial.id} testimonial={testimonial} />

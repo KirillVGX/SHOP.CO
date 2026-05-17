@@ -50,7 +50,20 @@ const productImages: Record<string, string> = {
   'courage-graphic-tshirt': '/selling/COURAGE-GRAPHIC-T-SHIRT.png',
   'loose-fit-bermuda-shorts': '/selling/LOOSE-FIT-BERMUDA-SHORTS.png',
   'faded-skinny-jeans': '/selling/FADED-SKINNY-JEANS.png',
+  'gradient-graphic-tshirt': '/selling/COURAGE-GRAPHIC-T-SHIRT.png',
+  'polo-tipping-details': '/selling/VERTICAL-STRIPED-SHIRT.png',
+  'black-striped-tshirt': '/arrivals/SLEEVE-STRIPED-T-SHIRT.png',
 }
+const fallbackImages = [
+  '/arrivals/t-shirt.png',
+  '/arrivals/skinny-jeans.png',
+  '/arrivals/CHECKERED-SHIRT.png',
+  '/arrivals/SLEEVE-STRIPED-T-SHIRT.png',
+  '/selling/COURAGE-GRAPHIC-T-SHIRT.png',
+  '/selling/FADED-SKINNY-JEANS.png',
+  '/selling/LOOSE-FIT-BERMUDA-SHORTS.png',
+  '/selling/VERTICAL-STRIPED-SHIRT.png',
+]
 
 const productSeeds = [
   ['tshirt-tape-details', 'T-shirt with Tape Details', 't-shirts', 'casual', 120, undefined, undefined, 4.5, true, false],
@@ -108,7 +121,7 @@ const productSeeds = [
 export const allProducts: Product[] = productSeeds.map((seed, index) => {
   const [slug, name, category, dressStyle, price, oldPrice, discount, rating, isNew, isTopSelling] = seed
   const tone = tones[index % tones.length]
-  const imageUrl = productImages[slug]
+  const imageUrl = productImages[slug] ?? fallbackImages[index % fallbackImages.length]
 
   return {
     id: slug,
@@ -124,7 +137,7 @@ export const allProducts: Product[] = productSeeds.map((seed, index) => {
     reviewsCount: 80 + index * 17,
     colors: ['Olive', 'Dark green', 'Dark blue', 'White', 'Black'].slice(0, 3 + (index % 3)),
     sizes,
-    images: imageUrl ? [imageUrl, tone, tones[(index + 1) % tones.length]] : [tone, tones[(index + 1) % tones.length], tones[(index + 2) % tones.length]],
+    images: [imageUrl, tone, tones[(index + 1) % tones.length]],
     imageUrl,
     description: descriptions[index % descriptions.length],
     details: [

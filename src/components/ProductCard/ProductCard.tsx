@@ -17,20 +17,20 @@ function ProductCard({ product }: ProductCardProps) {
         variants={fadeUp}
         whileHover={shouldReduceMotion ? undefined : { y: -2 }}
         transition={{ duration: 0.3, ease: 'easeOut' }}
-        className="group min-w-[198px] overflow-visible rounded-[20px] border border-transparent bg-white transition duration-300 hover:border-black/10 hover:shadow-md hover:shadow-black/5"
+        className="group w-full overflow-visible rounded-[20px] border border-transparent bg-white transition duration-300 hover:border-black/10 hover:shadow-md hover:shadow-black/5"
       >
-        <div className="grid aspect-[0.985] place-items-center overflow-hidden rounded-2xl bg-[#f0eeed] p-6">
+        <div className="grid aspect-[0.985] place-items-center overflow-hidden rounded-2xl bg-[#f0eeed] p-2 sm:p-3">
           <motion.div
             whileHover={shouldReduceMotion ? undefined : { scale: 1.03 }}
             transition={{ duration: 0.3, ease: 'easeOut' }}
-            className={`relative h-full w-full rounded-[22px] bg-gradient-to-br ${product.imageTone}`}
+            className={`relative grid h-full w-full place-items-center rounded-[22px] bg-gradient-to-br ${product.imageTone}`}
             aria-hidden="true"
           >
             {product.imageUrl ? (
               <img
                 src={product.imageUrl}
                 alt=""
-                className="h-full w-full object-contain"
+                className="h-[94%] w-auto max-w-[96%] object-contain object-bottom"
                 loading="lazy"
               />
             ) : (

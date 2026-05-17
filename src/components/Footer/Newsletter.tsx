@@ -1,4 +1,3 @@
-import { Mail } from 'lucide-react'
 import { useState } from 'react'
 
 function Newsletter() {
@@ -38,7 +37,7 @@ function Newsletter() {
           Email address
         </label>
         <div className="flex h-12 items-center gap-3 rounded-full bg-white px-4 text-black/40">
-          <Mail size={20} strokeWidth={2} aria-hidden="true" />
+          <img src="/letter.svg" alt="" className="h-5 w-5 opacity-45" aria-hidden="true" />
           <input
             id="newsletter-email"
             type="email"
